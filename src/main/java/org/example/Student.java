@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Student {
@@ -7,7 +8,7 @@ public class Student {
     private String studentId;
     private String studentName;
     private Gender gender;
-    private Address Address;
+    private Address address;
     private Department department;
     private List<Course> registeredCourses;
 
@@ -15,7 +16,14 @@ public class Student {
         MALE, FEMALE
     }
 
-
+    /**
+     * Returns true if the course isn't already registered.
+     * Adds the course to the student's registered courses
+     * and adds the student to the course's registered students.
+     *
+     * @param course the course
+     * @return true if successfully registered, otherwise false
+     */
     public boolean registerCourse(Course course) {
         if (registeredCourses.contains(course)) {
             return false;
@@ -30,4 +38,53 @@ public class Student {
 
         return true;
     }
+
+    /**
+     * Removes a course from the student's registered courses
+     * and removes the student from the course's registered students.
+     *
+     * @param course the course
+     * @return true if successfully removed, otherwise false
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+
+        return true;
+    }
+
+    public Student(String studentName, Gender gender,
+                   Address address, Department department) {
+        this.studentName = studentName;
+        this.studentId = String.format("S%05d", nextId++);
+        this.gender = gender;
+        this.address = address;
+        this.department = department;
+        this.registeredCourses = new ArrayList<>();
+    }
+
+    public String toSimplifiedString() {
+        return studentId + ", " + studentName + ", "
+                + department.getDepartmentName();
+    }
+
+//    @Override
+//    public String toString() {
+//        String courses = "";
+//
+//        for (Course course : registeredCourses) {
+//            courses += course.toSimplifiedString() + "\n";
+//        }
+//
+//        return "Student ID: " + studentId +
+//                "\nStudent Name: " + studentName +
+//                "\nGender: " + gender +
+//                "\nAddress: " + address +
+//                "\nDepartment: " + department +
+//                "\nRegistered Courses:\n" + courses;
+//    }
 }
