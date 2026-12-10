@@ -14,7 +14,6 @@ public class Assignment {
     private double weight;
     private static int nextId = 1;
 
-
     /**
      * Calculates the average score for this assignment.
      * @return the average score
@@ -64,4 +63,12 @@ public class Assignment {
         }
     }
 
+    @Override
+    public String toString() {
+        return "Assignment{" +
+                "assignmentName='" + assignmentName + '\'' +
+                ", assignmentId='" + assignmentId + '\'' +
+                ", weight=" + weight +
+                '}';
+    }
 }
