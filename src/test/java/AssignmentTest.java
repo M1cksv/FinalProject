@@ -5,44 +5,27 @@ import org.junit.jupiter.api.Test;
 public class AssignmentTest {
 
     @Test
-    public void testAssignment_CalculateAverage() {
-        Assignment assignment = new Assignment();
+    public void testCalcAssignmentAvg() {
+        Assignment assignment = new Assignment("Assignment01", 100);
+
+        Assertions.assertEquals(0.0, assignment.calcAssignmentAvg());
 
         assignment.getScores().add(80);
         assignment.getScores().add(90);
-        assignment.getScores().add(70);
+        assignment.getScores().add(100);
+        assignment.getScores().add(null);
 
-        double output = assignment.calcAssignmentAvg();
-
-        Assertions.assertEquals(80.0, output);
+        Assertions.assertEquals(90.0, assignment.calcAssignmentAvg());
     }
 
     @Test
-    public void testAssignment_EmptyScores() {
-        Assignment assignment = new Assignment();
+    public void testToString() {
+        Assignment assignment = new Assignment("Assignment01", 25);
 
-        double output = assignment.calcAssignmentAvg();
+        String output = assignment.toString();
 
-        Assertions.assertEquals(0.0, output);
-    }
-
-    @Test
-    public void testAssignment_GenerateRandomScore() {
-        Assignment assignment = new Assignment();
-
-        assignment.getScores().add(null);
-        assignment.getScores().add(null);
-        assignment.getScores().add(null);
-
-        assignment.generateRandomScore();
-
-        Assertions.assertEquals(true, assignment.getScores().get(0) >= 0
-                && assignment.getScores().get(0) <= 100);
-
-        Assertions.assertEquals(true, assignment.getScores().get(1) >= 0
-                && assignment.getScores().get(1) <= 100);
-
-        Assertions.assertEquals(true, assignment.getScores().get(2) >= 0
-                && assignment.getScores().get(2) <= 100);
+        Assertions.assertEquals(true, output.contains(assignment.getAssignmentId()));
+        Assertions.assertEquals(true, output.contains("Assignment01"));
+        Assertions.assertEquals(true, output.contains("25.0"));
     }
 }

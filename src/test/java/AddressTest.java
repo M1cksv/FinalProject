@@ -31,4 +31,27 @@ public class AddressTest {
         boolean output = Address.isPostalCodeValid(input);
         Assertions.assertEquals(false, output);
     }
+
+    @Test
+    public void testInvalidConstructor() {
+        Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "ABC123");
+
+        Assertions.assertEquals(0, address.getStreetNo());
+        Assertions.assertEquals(null, address.getStreet());
+        Assertions.assertEquals(null, address.getCity());
+        Assertions.assertEquals(null, address.getProvince());
+        Assertions.assertEquals(null, address.getPostalCode());
+    }
+
+
+    @Test
+    public void testSetPostalCode() {
+        Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "A1B2C3");
+
+        address.setPostalCode("d4e5f6");
+        Assertions.assertEquals("D4E5F6", address.getPostalCode());
+
+        address.setPostalCode("ABC123");
+        Assertions.assertEquals("D4E5F6", address.getPostalCode());
+    }
 }

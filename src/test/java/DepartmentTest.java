@@ -38,4 +38,15 @@ public class DepartmentTest {
         boolean output = Department.isDepartmentNameValid(input);
         Assertions.assertEquals(false, output);
     }
+
+    @Test
+    public void testSetDepartmentName() {
+        Department department = new Department("Science");
+
+        department.setDepartmentName("computer SCIENCE");
+        Assertions.assertEquals("Computer Science", department.getDepartmentName());
+
+        department.setDepartmentName("Math123");
+        Assertions.assertEquals("Computer Science", department.getDepartmentName());
+    }
 }
