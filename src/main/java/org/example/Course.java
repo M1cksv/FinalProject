@@ -37,7 +37,7 @@ public class Course {
     /**
      * Registers a student in the course
      * @param student the student to register
-     * @return true if registered, otherwise false
+     * @return true if registered, else false
      */
     public boolean registerStudent(Student student) {
         if (registeredStudents.contains(student)) {
@@ -110,6 +110,7 @@ public class Course {
             finalScores.add(average);
         }
     }
+
 
     /**
      * Displays the scores of all students in the course.

@@ -1,6 +1,5 @@
 package org.example;
 
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -23,7 +22,7 @@ public class Department {
             return false;
         }
 
-        for (char chars : departmentName.toCharArray()) {
+        for (char chars : departmentName.toCharArray()){
             if (!Character.isLetter(chars) && chars != ' ') {
                 return false;
             }
@@ -39,7 +38,6 @@ public class Department {
     }
 
     public Department(String departmentName) {
-
         if (isDepartmentNameValid(departmentName)) {
             this.departmentName = departmentName;
             this.departmentId = String.format("D%02d", nextId++);

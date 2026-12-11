@@ -24,10 +24,10 @@ public class Address {
      * Returns true if the postal code has length of 6 and Is CDCDCD (C = character, D = digit)
      * else returns false.
      * @param postalCode the postalCode
-     * @return true if postal code has length of 6 and is alternating between character and
+     * @return true if postal code has length of 6 and is changing between character and
      * digit else returns false
      */
-    public static boolean isPostalCodeValid(String postalCode) {
+    public static boolean isPostalCodeValid(String postalCode){
         if (postalCode == null || postalCode.length() != 6) {
             return false;
         }
@@ -54,6 +54,7 @@ public class Address {
             this.city = city;
             this.postalCode = postalCode.toUpperCase();
         } else {
+
             this.streetNo = 0;
             this.street = null;
             this.province = null;

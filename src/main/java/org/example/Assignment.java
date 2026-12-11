@@ -63,6 +63,12 @@ public class Assignment {
         }
     }
 
+    public Assignment(String assignmentName, double weight) { //  needed for Course class
+        this.assignmentId = String.format("A%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+    }
+
     @Override
     public String toString() {
         return "Assignment{" +
