@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -178,8 +179,12 @@ public class Course {
                 "\nAssignment Weights Valid: " + isAssignmentWeightValid();
     }
 
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
+    }
+
     public Course(String courseName, double credits, Department department) {
-        this.courseName = courseName;
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId++);

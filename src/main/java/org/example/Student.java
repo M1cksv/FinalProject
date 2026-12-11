@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +46,6 @@ public class Student {
     }
 
 
-
     /**
      * Removes a course from the student's registered courses
      * and removes the student from the course's registered students
@@ -64,9 +64,13 @@ public class Student {
         return true;
     }
 
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
+    }
+
     public Student(String studentName, Gender gender,
                    Address address, Department department) {
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
         this.studentId = String.format("S%05d", nextId++);
         this.gender = gender;
         this.address = address;
