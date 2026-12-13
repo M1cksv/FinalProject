@@ -43,6 +43,18 @@ public class AddressTest {
         Assertions.assertEquals(null, address.getPostalCode());
     }
 
+    @Test
+    public void testValidConstructor() {
+        Address address = new Address(123, "Main Street", "Montreal",
+                Address.Province.QC, "a1b2c3");
+
+        Assertions.assertEquals(123, address.getStreetNo());
+        Assertions.assertEquals("Main Street", address.getStreet());
+        Assertions.assertEquals("Montreal", address.getCity());
+        Assertions.assertEquals(Address.Province.QC, address.getProvince());
+        Assertions.assertEquals("A1B2C3", address.getPostalCode());
+    }
+
 
     @Test
     public void testSetPostalCode() {
@@ -55,3 +67,4 @@ public class AddressTest {
         Assertions.assertEquals("D4E5F6", address.getPostalCode());
     }
 }
+

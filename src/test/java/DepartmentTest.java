@@ -49,4 +49,12 @@ public class DepartmentTest {
         department.setDepartmentName("Math123");
         Assertions.assertEquals("Computer Science", department.getDepartmentName());
     }
+
+    @Test
+    public void testInvalidConstructor() {
+        Department department = new Department("Science123");
+
+        Assertions.assertEquals(null, department.getDepartmentName());
+        Assertions.assertEquals(null, department.getDepartmentId());
+    }
 }
